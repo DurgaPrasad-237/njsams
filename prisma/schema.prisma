@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model apartments {
+  id              Int      @id @default(autoincrement())
+  name            String
+  email           String   @unique
+  password        String
+  apartmentname   String
+  role            String
+}
+
+model maintainfund {
+  id              Int       @id @default(autoincrement())
+  fund_name       String    @unique
+}
